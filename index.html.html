@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>WebAR Experience</title>
+    <!-- فراخوانی کتابخانه A-Frame برای نمایش سه‌بعدی -->
+    <script src="https://aframe.io/releases/1.3.0/aframe.min.js"></script>
+    <!-- فراخوانی کتابخانه AR.js برای واقعیت افزوده -->
+    <script src="https://raw.githack.com/AR-js-org/AR.js/master/aframe/build/aframe-ar.js"></script>
+  </head>
+
+  <body style="margin: 0px; overflow: hidden;">
+    <!-- تنظیمات صحنه AR -->
+    <a-scene embedded arjs="sourceType: webcam; debugUIEnabled: false;">
+      
+      <!-- معرفی فایل سه‌بعدی -->
+      <a-assets>
+        <a-asset-item id="my-model" src="model.glb"></a-asset-item>
+      </a-assets>
+
+      <!-- تنظیمات نشانگر اختصاصی شما -->
+      <!-- آدرس فایل patt را در قسمت url قرار دهید -->
+      <a-marker type="pattern" url="pattern-marker.patt">
+        
+        <!-- قرار دادن مدل روی نشانگر با مقیاس و موقعیت دلخواه -->
+        <a-entity 
+          gltf-model="#my-model" 
+          scale="1 1 1" 
+          position="0 0 0" 
+          rotation="0 0 0">
+        </a-entity>
+        
+      </a-marker>
+
+      <!-- دوربین -->
+      <a-entity camera></a-entity>
+      
+    </a-scene>
+  </body>
+</html>
